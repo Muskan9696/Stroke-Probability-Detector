@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Diagnosis - Risk Alert</title>
+    <style>
+        body {
+            background-color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            color: #333333;
+        }
+
+        .navbar {
+            background-color: #1e293b !important;
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: #ffffff !important;
+        }
+
+        .nav-link {
+            color: #94a3b8 !important;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: #ffffff !important;
+        }
+
+        .alert-card {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.1), 0 8px 10px -6px rgba(239, 68, 68, 0.05);
+            border-top: 8px solid #ef4444;
+            margin-top: 60px;
+            padding: 40px;
+        }
+
+        .alert-icon {
+            font-size: 4rem;
+            color: #ef4444;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .action-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .action-box p {
+            margin-bottom: 0;
+            color: #991b1b;
+            font-weight: 500;
+        }
+
+        .btn-outline-dark {
+            border: 2px solid #1e293b;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 10px 25px;
+            transition: all 0.2s;
+        }
+
+        .btn-outline-dark:hover {
+            background-color: #1e293b;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Stroke Risk Diagnosis</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container text-center">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="alert-card">
+                    <div class="alert-icon">⚠️</div>
+                    <h1 class="hero-title">Elevated Stroke Risk Detected</h1>
+                    <p class="hero-desc">The algorithm has identified parameters associated with a high probability of stroke risk based on your inputs.</p>
+                    
+                    <div class="action-box">
+                        <p><strong>Important Action Required:</strong> It is highly recommended to reach out to a healthcare professional or doctor right away so they can provide you with a comprehensive medical clinical evaluation and preventive care strategies.</p>
+                    </div>
+
+                    <a href="/" class="btn btn-outline-dark mt-2">Return Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+</body>
+</html>

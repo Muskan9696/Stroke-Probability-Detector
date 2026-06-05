@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stroke Probability Detector</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f7f6;
+            font-family: 'Inter', sans-serif;
+            color: #333333;
+        }
+
+        .navbar {
+            background-color: #1e293b !important;
+            padding: 15px 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            color: #ffffff !important;
+            font-weight: 700;
+            font-size: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar-brand span {
+            color: #0ea5e9;
+        }
+
+        .container {
+            margin-top: 40px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            background: #ffffff;
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 20px;
+            padding: 20px;
+            border-bottom: none;
+        }
+
+        .card-body {
+            padding: 40px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .form-control, .form-select {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px;
+            height: auto;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+            outline: none;
+        }
+
+        .btn-primary {
+            background-color: #0ea5e9;
+            border-color: #0ea5e9;
+            font-weight: 600;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(14, 165, 233, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: #0284c7;
+            border-color: #0284c7;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.4);
+        }
+
+        .footer {
+            background-color: #1e293b;
+            color: #94a3b8;
+            padding: 25px 0;
+            margin-top: auto;
+            border-top: 1px solid #334155;
+        }
+
+        .footer p {
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container my-0">
+            <a class="navbar-brand" href="#">Stroke <span>Probability Detector</span></a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header text-center">
+                        Patient Health Assessment Form
+                    </div>
+                    <div class="card-body">
+                        <form action="{{ url_for('result') }}" method="post">
+                            
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label for="gender">Gender</label>
+                                    <select class="form-control" id="gender" name="gender">
+                                        <option value="" disabled selected>Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label for="age">Age</label>
+                                    <input type="number" class="form-control" id="age" name="age" placeholder="Enter age in years" min="0" max="120">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label for="hypertension">Hypertension (High Blood Pressure)</label>
+                                    <select class="form-control" id="hypertension" name="hypertension">
+                                        <option value="0">No History</option>
+                                        <option value="1">Has Hypertension</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label for="heart_disease">Heart Disease</label>
+                                    <select class="form-control" id="heart_disease" name="heart_disease">
+                                        <option value="0">No History</option>
+                                        <option value="1">Has Heart Disease</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label for="ever_married">Ever Married?</label>
+                                    <select class="form-control" id="ever_married" name="ever_married">
+                                        <option value="0">No</option>
+                                        <option value="1">Yes</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label for="work_type">Work Type</label>
+                                    <select class="form-control" id="work_type" name="work_type">
+                                        <option value="2">Private Job</option>
+                                        <option value="3">Self-employed</option>
+                                        <option value="0">Government Job</option>
+                                        <option value="4">Children / Minor</option>
+                                        <option value="1">Never Worked</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label for="Residence_type">Residence Type</label>
+                                    <select class="form-control" id="Residence_type" name="Residence_type">
+                                        <option value="1">Urban</option>
+                                        <option value="0">Rural</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label for="smoking_status">Smoking Status</label>
+                                    <select class="form-control" id="smoking_status" name="smoking_status">
+                                        <option value="2">Never Smoked</option>
+                                        <option value="1">Formerly Smoked</option>
+                                        <option value="3">Currently Smokes</option>
+                                        <option value="0">Unknown / Prefer not to say</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label for="avg_glucose_level">Average Glucose Level (mg/dL)</label>
+                                    <input type="text" class="form-control" id="avg_glucose_level" name="avg_glucose_level" placeholder="e.g. 105.5">
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label for="bmi">BMI (Body Mass Index)</label>
+                                    <input type="text" class="form-control" id="bmi" name="bmi" placeholder="e.g. 24.2">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block mt-4">Analyze Stroke Risk Probability</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <footer class="footer text-center">
+    <div class="container my-0">
+        <p>
+            Made by Muskan Pandey |
+            <a href="https://www.linkedin.com/in/muskan-pandey-a41780252/"
+               target="_blank">
+               LinkedIn
+            </a>
+        </p>
+    </div>
+</footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

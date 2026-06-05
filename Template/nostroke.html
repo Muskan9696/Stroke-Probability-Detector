@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Diagnosis - Low Risk</title>
+    <style>
+        body {
+            background-color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            color: #333333;
+        }
+
+        .navbar {
+            background-color: #1e293b !important;
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: #ffffff !important;
+        }
+
+        .nav-link {
+            color: #94a3b8 !important;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: #ffffff !important;
+        }
+
+        .success-card {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.1), 0 8px 10px -6px rgba(16, 185, 129, 0.05);
+            border-top: 8px solid #10b981;
+            margin-top: 60px;
+            padding: 40px;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: #10b981;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .action-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #10b981;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .action-box p {
+            margin-bottom: 0;
+            color: #065f46;
+            font-weight: 500;
+        }
+
+        .btn-outline-dark {
+            border: 2px solid #1e293b;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 10px 25px;
+            transition: all 0.2s;
+        }
+
+        .btn-outline-dark:hover {
+            background-color: #1e293b;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Stroke Risk Diagnosis</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container text-center">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="success-card">
+                    <div class="success-icon">✓</div>
+                    <h1 class="hero-title">Low Stroke Risk Detected</h1>
+                    <p class="hero-desc">The algorithm has analyzed your information and determined a minimal probability or no immediate risk of stroke based on the provided dataset factors.</p>
+                    
+                    <div class="action-box">
+                        <p><strong>Note:</strong> Predictive algorithms serve as educational assessments. Maintaining healthy habits, regular exercise, and routine checkups with your doctor are always the best paths forward. Stay healthy!</p>
+                    </div>
+
+                    <a href="/" class="btn btn-outline-dark mt-2">Return Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+</body>
+</html>
